@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Happy Girlfriend's Day!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to top right, #ffd6e0, #ffe6f0);
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-top: 50px;
+      color: #d6336c;
+    }
+
+    .message {
+      font-size: 1.5rem;
+      margin-top: 20px;
+      color: #6c757d;
+    }
+
+    button {
+      margin-top: 40px;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background-color: #ff6699;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e6005c;
+    }
+
+    .love-note {
+      display: none;
+      font-size: 1.3rem;
+      margin-top: 40px;
+      padding: 20px;
+      color: #ffffff;
+      background-color: #d6336c;
+      border-radius: 20px;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 3s linear infinite;
+      z-index: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .slideshow-container {
+      margin-top: 40px;
+      width: 90%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card {
+      display: none;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    /* Rose animation (CSS-based rose look) */
+    .rose {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at center, #e6005c 60%, #ffb6c1 100%);
+      border-radius: 50%;
+      animation: fall-rose 8s linear infinite;
+      opacity: 0.8;
+    }
+
+    .rose::before, .rose::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at center, #e6005c 60%, #ffb6c1 100%);
+      border-radius: 50%;
+    }
+
+    .rose::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .rose::after {
+      top: 0;
+      left: -10px;
+    }
+
+    @keyframes fall-rose {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Happy Girlfriend's Day Bebo! 💖</h1>
+  <p class="message">To the most amazing girl in the world — you make every day special.</p>
+  <button onclick="showLove()">Click for a Surprise 🎁</button>
+
+  <!-- Animated roses from left and right -->
+  <div class="rose" style="left: 5px; animation-delay: 0s;"></div>
+  <div class="rose" style="left: 25px; animation-delay: 2s;"></div>
+  <div class="rose" style="left: 45px; animation-delay: 4s;"></div>
+
+  <div class="rose" style="right: 5px; animation-delay: 1s;"></div>
+  <div class="rose" style="right: 25px; animation-delay: 3s;"></div>
+  <div class="rose" style="right: 45px; animation-delay: 5s;"></div>
+
+  <div class="slideshow-container">
+    <div class="card"><img class="slide" src="image1.jpeg" alt="Photo 1"></div>
+    <div class="card"><img class="slide" src="image2.jpeg" alt="Photo 2"></div>
+    <div class="card"><img class="slide" src="image3.jpeg" alt="Photo 3"></div>
+  </div>
+
+  <div class="love-note" id="loveNote"></div>
+
+  <audio id="bgMusic" loop>
+    <source src="your-music.mp3" type="audio/mp3">
+  </audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <script>
+    function showLove() {
+      document.getElementById("bgMusic").play();
+
+      const noteText = "💌 You are my sunshine, my best friend, my love. I'm so lucky to have you. Happy Girlfriend’s Day! 💕";
+      const noteEl = document.getElementById("loveNote");
+      noteEl.innerHTML = "";
+      noteEl.style.display = "block";
+      typeWriter(noteText, "loveNote");
+
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+
+      for (let i = 0; i < 30; i++) {
+        createHeart();
+      }
+    }
+
+    function typeWriter(text, elementId, speed = 50) {
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          document.getElementById(elementId).innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+
+    // Slideshow
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("card");
+    slides[0].style.display = "block";
+
+    function showSlides() {
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex = (slideIndex + 1) % slides.length;
+      slides[slideIndex].style.display = "block";
+      setTimeout(showSlides, 3000);
+    }
+
+    showSlides();
+  </script>
+
+</body>
+</html>
